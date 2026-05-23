@@ -1,0 +1,3 @@
+bin.name = "rust-cli-template"
+args = "greet --name Kota"
+stdout = "Hello, Kota!\n"

@@ -1,0 +1,8 @@
+bin.name = "rust-cli-template"
+args = "greet --name Kota --format json"
+stdout = """
+{
+  "message": "Hello, Kota!",
+  "name": "Kota"
+}
+"""
