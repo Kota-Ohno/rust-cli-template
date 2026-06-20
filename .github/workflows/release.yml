@@ -30,7 +30,7 @@ jobs:
             archive: zip
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.target }}
@@ -50,6 +50,6 @@ jobs:
           New-Item -ItemType Directory -Force -Path dist
           Copy-Item "target/${{ matrix.target }}/release/rust-cli-template.exe" dist/
           Compress-Archive -Path "dist/rust-cli-template.exe" -DestinationPath "rust-cli-template-${{ matrix.target }}.zip"
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           files: rust-cli-template-${{ matrix.target }}.${{ matrix.archive }}
